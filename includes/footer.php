@@ -1,1 +1,1 @@
-</div><footer class="text-center text-muted my-5">&copy; Kantin Online - Tugas Rancang Pemrograman Web</footer></body></html>
+</div><footer class="text-center text-muted my-5">&copy; Kantin Online - Tugas Rancang Pemrograman Web</footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

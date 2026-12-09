@@ -32,9 +32,9 @@ include '../includes/header.php'; ?>
 <div class="col-md-8"><input class="form-control" name="deskripsi" placeholder="Deskripsi" value="<?= e($edit['deskripsi']??'') ?>"></div>
 <div class="col-md-2 pt-2"><label><input type="checkbox" name="tersedia" <?= ($edit['tersedia']??1)?'checked':'' ?>> Tersedia</label></div>
 <div class="col-md-2"><button class="btn btn-success w-100"><?= $edit?'Simpan':'Tambah' ?></button></div></form>
-<table class="table"><tr><th>Menu</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th></th></tr>
+<div class="table-responsive"><table class="table"><tr><th>Menu</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th></th></tr>
 <?php foreach($rows as $r): ?><tr><td><?= e($r['nama']) ?></td><td><?= e($r['nama_kategori']) ?></td><td><?= rp($r['harga']) ?></td><td><?= $r['stok'] ?></td>
 <td><?= $r['tersedia']?'Tersedia':'Nonaktif' ?></td><td class="text-end">
 <a class="btn btn-sm btn-warning" href="?edit=<?= $r['id'] ?>">Edit</a>
-<form method="post" class="d-inline" onsubmit="return confirm('Hapus?')"><button name="hapus" value="<?= $r['id'] ?>" class="btn btn-sm btn-danger">Hapus</button></form></td></tr><?php endforeach; ?></table>
+<form method="post" class="d-inline" onsubmit="return confirm('Hapus?')"><button name="hapus" value="<?= $r['id'] ?>" class="btn btn-sm btn-danger">Hapus</button></form></td></tr><?php endforeach; ?></table></div>
 <?php include '../includes/footer.php'; ?>

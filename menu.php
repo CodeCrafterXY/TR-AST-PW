@@ -13,13 +13,13 @@ $st=$pdo->prepare($sql.' ORDER BY m.nama'); $st->execute($p); $menus=$st->fetchA
 $cats=$pdo->query('SELECT * FROM categories')->fetchAll();
 include 'includes/header.php'; ?>
 <form class="row g-2 mb-4" method="get">
-<div class="col-md-6"><input class="form-control" name="q" placeholder="Cari menu..." value="<?= e($q) ?>"></div>
-<div class="col-md-4"><select class="form-select" name="cat"><option value="0">Semua kategori</option>
+<div class="col-12 col-md-6"><input class="form-control" name="q" placeholder="Cari menu..." value="<?= e($q) ?>"></div>
+<div class="col-12 col-md-4"><select class="form-select" name="cat"><option value="0">Semua kategori</option>
 <?php foreach($cats as $c): ?><option value="<?= $c['id'] ?>" <?= $cat==$c['id']?'selected':'' ?>><?= e($c['nama_kategori']) ?></option><?php endforeach; ?></select></div>
-<div class="col-md-2"><button class="btn btn-success w-100">Cari</button></div></form>
+<div class="col-12 col-md-2"><button class="btn btn-success w-100">Cari</button></div></form>
 <div class="row">
 <?php foreach($menus as $m): ?>
-<div class="col-md-4 mb-3"><div class="card h-100"><div class="card-body">
+<div class="col-12 col-sm-6 col-lg-4 mb-3"><div class="card h-100"><div class="card-body">
 <span class="badge bg-secondary"><?= e($m['nama_kategori']) ?></span>
 <h5 class="mt-2"><?= e($m['nama']) ?></h5><p class="text-muted"><?= e($m['deskripsi']) ?></p>
 <p class="fw-bold"><?= rp($m['harga']) ?> <small class="text-muted">(stok <?= $m['stok'] ?>)</small></p>
