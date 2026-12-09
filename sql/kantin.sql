@@ -16,6 +16,7 @@ CREATE TABLE orders(
  id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL,
  tanggal DATETIME DEFAULT CURRENT_TIMESTAMP, total INT NOT NULL, catatan VARCHAR(255),
  status ENUM('menunggu','diproses','siap','selesai','dibatalkan') NOT NULL DEFAULT 'menunggu',
+ metode ENUM('ambil','antar') NOT NULL DEFAULT 'ambil', kelas VARCHAR(50) NULL,
  FOREIGN KEY(user_id) REFERENCES users(id));
 CREATE TABLE order_items(
  id INT AUTO_INCREMENT PRIMARY KEY, order_id INT NOT NULL, menu_id INT NOT NULL,
